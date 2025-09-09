@@ -1,0 +1,33 @@
+import { Component, Output, EventEmitter, OnInit } from '@angular/core';
+import { MenuItem } from 'primeng/api';
+import { ButtonModule } from 'primeng/button';
+import { TieredMenuModule } from 'primeng/tieredmenu';
+import { OverlayBadgeModule } from 'primeng/overlaybadge';
+
+@Component({
+  selector: 'app-header',
+  standalone: true,
+  imports: [ButtonModule, TieredMenuModule, OverlayBadgeModule],
+  templateUrl: './header.html',
+  styleUrl: './header.css'
+})
+export class Header {
+  items: MenuItem[] | undefined;
+     @Output() toggleAside = new EventEmitter<void>();
+     ngOnInit() {
+        this.items = [
+            {
+                label: 'Iniciar Sesion',
+                icon: 'pi pi-user',
+            },
+            {
+                label: 'Cerrar Sesion',
+                icon: 'pi pi-sign-out',
+            },
+            {
+                label: 'Perfil',
+                icon: 'pi pi-cog',
+            }
+        ];
+    }
+}

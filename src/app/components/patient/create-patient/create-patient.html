@@ -1,0 +1,95 @@
+<div class="mx-auto w-full max-w-[880px] rounded-xl bg-white p-4 sm:p-6 shadow-sm">
+  <h2 class="mb-4 text-lg font-semibold text-slate-800">Agregar Paciente (Cliente)</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="grid grid-cols-12 gap-3">
+
+    <!-- NOMBRE -->
+    <div class="col-span-12 md:col-span-6">
+      <label for="name" class="block mb-1 text-sm font-medium text-slate-700">Nombre</label>
+      <input id="name" type="text" pInputText formControlName="name"
+             placeholder="Ej. Camilo Pérez"
+             class="w-full text-sm px-3 py-2"/>
+      <small class="block mt-1 text-xs text-red-600"
+             *ngIf="f['name'].touched && f['name'].errors?.['required']">
+        El nombre es obligatorio.
+      </small>
+    </div>
+
+    <!-- DIRECCIÓN -->
+    <div class="col-span-12 md:col-span-6">
+      <label for="address" class="block mb-1 text-sm font-medium text-slate-700">Dirección</label>
+      <input id="address" type="text" pInputText formControlName="address"
+             placeholder="Ej. Cra 10 #12-34, Barrio Centro"
+             class="w-full text-sm px-3 py-2"/>
+      <small class="block mt-1 text-xs text-red-600"
+             *ngIf="f['address'].touched && f['address'].errors?.['required']">
+        La dirección es obligatoria.
+      </small>
+    </div>
+
+    <!-- TELÉFONO -->
+    <div class="col-span-12 md:col-span-6">
+      <label for="phone" class="block mb-1 text-sm font-medium text-slate-700">Teléfono</label>
+      <input id="phone" type="text" pInputText formControlName="phone"
+             placeholder="Ej. 3001234567"
+             class="w-full text-sm px-3 py-2"/>
+      <small class="block mt-1 text-xs text-red-600"
+             *ngIf="f['phone'].touched && f['phone'].errors?.['required']">
+        El teléfono es obligatorio.
+      </small>
+    </div>
+
+    <!-- CORREO -->
+    <div class="col-span-12 md:col-span-6">
+      <label for="email" class="block mb-1 text-sm font-medium text-slate-700">Correo</label>
+      <input id="email" type="email" pInputText formControlName="email"
+             placeholder="correo@dominio.com"
+             class="w-full text-sm px-3 py-2"/>
+      <small class="block mt-1 text-xs text-red-600"
+             *ngIf="f['email'].touched && (f['email'].errors?.['required'] || f['email'].errors?.['email'])">
+        Ingresa un correo válido.
+      </small>
+    </div>
+
+    <!-- CONTRASEÑA -->
+    <div class="col-span-12 md:col-span-6">
+      <label for="password" class="block mb-1 text-sm font-medium text-slate-700">Contraseña</label>
+      <p-password inputId="password" formControlName="password" [toggleMask]="true"
+                  [feedback]="false" [inputStyle]="{width:'100%'}" [inputStyleClass]="'text-sm px-3 py-2'">
+      </p-password>
+      <small class="block mt-1 text-xs text-red-600"
+             *ngIf="f['password'].touched && f['password'].errors?.['required']">
+        La contraseña es obligatoria.
+      </small>
+    </div>
+
+    <!-- ESTADO -->
+    <div class="col-span-12 md:col-span-6">
+      <label for="status" class="block mb-1 text-sm font-medium text-slate-700">Estado</label>
+      <p-select
+        inputId="status"
+        formControlName="status"
+        [options]="statusOptions"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Seleccione..."
+        class="w-full text-sm">
+      </p-select>
+      <small class="block mt-1 text-xs text-red-600"
+             *ngIf="f['status'].touched && f['status'].errors?.['required']">
+        El estado es obligatorio.
+      </small>
+    </div>
+
+    <!-- ACCIONES -->
+    <div class="col-span-12">
+      <div class="mt-3 flex items-center justify-end gap-2">
+        <p-button label="Cancelar" severity="secondary" [size]="'small'"
+                  (onClick)="onCancel()" type="button"></p-button>
+        <p-button label="Guardar" icon="pi pi-check" [size]="'small'"
+                  type="submit" [disabled]="form.invalid"></p-button>
+      </div>
+    </div>
+
+  </form>
+</div>
